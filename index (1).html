@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelHub - Booking Perjalanan Terbaik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    @keyframes fade-in-down {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes fade-in-left {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes scale-pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes slide-left {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      50% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+    }
+    
+    .float-animation {
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .fade-in-down {
+      animation: fade-in-down 0.8s ease-out forwards;
+    }
+    
+    .fade-in-left {
+      animation: fade-in-left 0.8s ease-out forwards;
+    }
+    
+    .scale-pop {
+      animation: scale-pop 0.6s ease-out forwards;
+    }
+    
+    .slide-left {
+      animation: slide-left 0.5s ease-out forwards;
+    }
+    
+    .pulse-ring {
+      animation: pulse-ring 2s infinite;
+    }
+    
+    .laptop-mockup {
+      background: linear-gradient(135deg, #1e1e2e 0%, #16213e 100%);
+      border-radius: 20px 20px 0 0;
+      padding: 12px;
+      box-shadow: 0 0 60px rgba(59, 130, 246, 0.2), 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    
+    .laptop-mockup::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 15px;
+      background: #0a0a0a;
+      border-radius: 0 0 30px 30px;
+      z-index: -1;
+    }
+    
+    .laptop-screen {
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .popup-backdrop {
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+    }
+    
+    .notification {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    
+    .shimmer-button {
+      background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 50%, #3b82f6 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="main-wrapper" class="min-h-full w-full bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 relative overflow-hidden"><!-- Animated Background -->
+   <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/3 left-1/3 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
+   </div><!-- Navigation -->
+   <nav class="relative z-10 px-6 py-4 flex items-center justify-between max-w-7xl mx-auto fade-in-down">
+    <div class="flex items-center gap-3">
+     <div class="w-11 h-11 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-lg font-bold text-blue-900">
+      ✈️
+     </div>
+     <div>
+      <div class="text-xl font-bold text-white">
+       TravelHub
+      </div>
+      <div class="text-xs text-blue-400">
+       Petualangan Menanti
+      </div>
+     </div>
+    </div>
+    <div class="hidden md:flex items-center gap-8"><button id="nav-destinations" class="text-slate-300 hover:text-white transition-colors font-medium">Destinasi</button> <button id="nav-packages" class="text-slate-300 hover:text-white transition-colors font-medium">Paket</button> <button id="nav-reviews" class="text-slate-300 hover:text-white transition-colors font-medium">Review</button> <button id="nav-cta" class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-full transition-all hover:scale-105"> Booking </button>
+    </div>
+   </nav><!-- Hero Section -->
+   <main class="relative z-10 px-6 py-8 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- Left Content -->
+     <div class="space-y-8 fade-in-left">
+      <div class="inline-flex items-center gap-2 px-4 py-2 glass-card rounded-full"><span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span> <span class="text-blue-400 text-sm font-medium">🌍 20+ Destinasi Eksotis</span>
+      </div>
+      <h1 id="hero-title" class="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">Jelajahi Dunia dengan <span class="gradient-text">Mudah</span></h1>
+      <p id="hero-subtitle" class="text-lg text-slate-300 max-w-lg leading-relaxed">Temukan destinasi impian, pesan hotel dan penerbangan dalam satu aplikasi. Dapatkan harga terbaik dengan garansi kepuasan 100%.</p>
+      <div class="flex flex-wrap items-center gap-4 pt-4"><button id="cta-button" class="shimmer-button px-8 py-4 text-white font-bold rounded-full transition-all hover:scale-105 flex items-center gap-2 shadow-lg">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+        </svg> Mulai Petualangan </button> <button class="px-6 py-4 border border-blue-400 text-blue-400 hover:bg-blue-500/10 font-semibold rounded-full transition-all flex items-center gap-2">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+        </svg> Lihat Video </button>
+      </div><!-- Quick Stats -->
+      <div class="grid grid-cols-3 gap-4 pt-8">
+       <div class="glass-card rounded-lg p-4 text-center">
+        <div class="text-2xl font-bold text-blue-400">
+         500K+
+        </div>
+        <div class="text-xs text-slate-400 mt-1">
+         Traveler Puas
+        </div>
+       </div>
+       <div class="glass-card rounded-lg p-4 text-center">
+        <div class="text-2xl font-bold text-emerald-400">
+         150+
+        </div>
+        <div class="text-xs text-slate-400 mt-1">
+         Destinasi
+        </div>
+       </div>
+       <div class="glass-card rounded-lg p-4 text-center">
+        <div class="text-2xl font-bold text-cyan-400">
+         24/7
+        </div>
+        <div class="text-xs text-slate-400 mt-1">
+         Support
+        </div>
+       </div>
+      </div>
+     </div><!-- Right Content - Laptop Mockup -->
+     <div class="flex justify-center lg:justify-end">
+      <div class="laptop-mockup float-animation w-full max-w-md">
+       <div class="laptop-screen relative"><!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-4 flex items-center justify-between">
+         <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-sm font-bold text-blue-600">
+           T
+          </div>
+          <div class="text-white font-semibold">
+           Travel Search
+          </div>
+         </div>
+         <div class="flex gap-2">
+          <div class="w-3 h-3 bg-white/30 rounded-full"></div>
+          <div class="w-3 h-3 bg-white/30 rounded-full"></div>
+          <div class="w-3 h-3 bg-white/30 rounded-full"></div>
+         </div>
+        </div><!-- Content Area -->
+        <div class="p-6 space-y-4 h-full flex flex-col"><!-- Search Form -->
+         <div class="space-y-3"><label class="text-xs font-semibold text-slate-300">Dari - Ke</label>
+          <div class="flex gap-2"><input type="text" placeholder="Jakarta" class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-blue-400"> <button class="px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg transition-colors">
+            <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+            </svg></button> <input type="text" placeholder="Bangkok" class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-blue-400">
+          </div>
+         </div><!-- Date Picker -->
+         <div class="space-y-2"><label class="text-xs font-semibold text-slate-300">Tanggal Perjalanan</label>
+          <div class="flex gap-2"><input type="text" placeholder="15 Jan 2024" class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder-slate-400 focus:outline-none"> <input type="text" placeholder="20 Jan 2024" class="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm placeholder-slate-400 focus:outline-none">
+          </div>
+         </div><!-- Passengers -->
+         <div class="space-y-2"><label class="text-xs font-semibold text-slate-300">Penumpang</label> <select class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm focus:outline-none"> <option class="text-slate-900">1 Penumpang</option> <option class="text-slate-900">2 Penumpang</option> <option class="text-slate-900">3+ Penumpang</option> </select>
+         </div><!-- Search Button --> <button class="w-full mt-4 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white font-bold py-2 rounded-lg transition-all hover:shadow-lg"> Cari Penerbangan </button> <!-- Popular Destinations -->
+         <div class="mt-auto pt-4 border-t border-white/10">
+          <div class="text-xs font-semibold text-slate-300 mb-2">
+           Populer Sekarang
+          </div>
+          <div class="flex gap-2 flex-wrap"><span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-1 rounded">🏝️ Bali</span> <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-1 rounded">🗼 Tokyo</span> <span class="text-xs bg-rose-500/20 text-rose-300 px-2 py-1 rounded">🗿 Paris</span>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Destinations Section -->
+    <div id="destinations-section" class="mt-20 scroll-mt-20">
+     <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">✈️ Destinasi Populer</h2>
+     <div class="grid md:grid-cols-4 gap-6"><button class="destination-card group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" data-destination="Bali" data-price="$299" data-emoji="🏝️">
+       <div class="h-40 bg-gradient-to-br from-orange-400 via-orange-500 to-red-500 relative overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors"></div>
+        <div class="relative z-10 text-7xl drop-shadow-lg">
+         🏝️
+        </div>
+       </div>
+       <div class="p-4">
+        <h3 class="font-bold text-white">Bali</h3>
+        <p class="text-xs text-slate-400 mt-1">Pantai &amp; Budaya</p>
+        <div class="mt-3 flex justify-between items-center"><span class="text-blue-400 text-sm font-semibold">Mulai $299</span> <span class="text-slate-400 text-xs">→</span>
+        </div>
+       </div></button> <button class="destination-card group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" data-destination="Paris" data-price="$599" data-emoji="🗼">
+       <div class="h-40 bg-gradient-to-br from-pink-500 to-rose-500 relative overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+        <div class="relative z-10 text-7xl drop-shadow-lg">
+         🗼
+        </div>
+       </div>
+       <div class="p-4">
+        <h3 class="font-bold text-white">Paris</h3>
+        <p class="text-xs text-slate-400 mt-1">Kota Cahaya</p>
+        <div class="mt-3 flex justify-between items-center"><span class="text-blue-400 text-sm font-semibold">Mulai $599</span> <span class="text-slate-400 text-xs">→</span>
+        </div>
+       </div></button> <button class="destination-card group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" data-destination="Tokyo" data-price="$699" data-emoji="🗿">
+       <div class="h-40 bg-gradient-to-br from-purple-500 to-indigo-500 relative overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+        <div class="relative z-10 text-7xl drop-shadow-lg">
+         🗿
+        </div>
+       </div>
+       <div class="p-4">
+        <h3 class="font-bold text-white">Tokyo</h3>
+        <p class="text-xs text-slate-400 mt-1">Teknologi &amp; Mode</p>
+        <div class="mt-3 flex justify-between items-center"><span class="text-blue-400 text-sm font-semibold">Mulai $699</span> <span class="text-slate-400 text-xs">→</span>
+        </div>
+       </div></button> <button class="destination-card group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" data-destination="Dubai" data-price="$499" data-emoji="🏜️">
+       <div class="h-40 bg-gradient-to-br from-amber-500 to-yellow-500 relative overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors"></div>
+        <div class="relative z-10 text-7xl drop-shadow-lg">
+         🏜️
+        </div>
+       </div>
+       <div class="p-4">
+        <h3 class="font-bold text-white">Dubai</h3>
+        <p class="text-xs text-slate-400 mt-1">Kemewahan &amp; Pasir</p>
+        <div class="mt-3 flex justify-between items-center"><span class="text-blue-400 text-sm font-semibold">Mulai $499</span> <span class="text-slate-400 text-xs">→</span>
+        </div>
+       </div></button>
+     </div>
+    </div><!-- Packages Section -->
+    <div id="packages-section" class="mt-24 scroll-mt-20">
+     <h2 class="text-4xl font-bold text-white mb-4"><span style="font-size: 1.2em;">📦</span> Paket Wisata Unggulan</h2>
+     <div class="grid md:grid-cols-3 gap-6"><!-- Package 1 -->
+      <div class="group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" onclick="scrollToBooking()">
+       <div class="relative h-48 bg-gradient-to-br from-orange-500 to-red-600 overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors"></div>
+        <div class="relative z-10 text-6xl drop-shadow-lg">
+         🏝️
+        </div>
+        <div class="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+         HOT DEAL
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold text-white mb-2">Bali 5 Hari 4 Malam</h3>
+        <p class="text-slate-400 text-sm mb-4">Hotel bintang 5 + Snorkeling + Spa tradisional</p>
+        <div class="flex items-baseline gap-2 mb-4"><span class="text-3xl font-bold text-emerald-400">$599</span> <span class="text-lg text-slate-500 line-through">$999</span> <span class="text-sm text-orange-400 font-bold">-40%</span>
+        </div>
+        <div class="space-y-2 text-sm text-slate-300 mb-4">
+         <div class="flex items-center gap-2">
+          ✓ Penerbangan direct
+         </div>
+         <div class="flex items-center gap-2">
+          ✓ 4 malam hotel 5⭐
+         </div>
+         <div class="flex items-center gap-2">
+          ✓ Free breakfast
+         </div>
+        </div><button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-all hover:shadow-lg"> Lihat Detail → </button>
+       </div>
+      </div><!-- Package 2 -->
+      <div class="group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" onclick="scrollToBooking()">
+       <div class="relative h-48 bg-gradient-to-br from-pink-500 to-purple-600 overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors"></div>
+        <div class="relative z-10 text-6xl drop-shadow-lg">
+         🗼
+        </div>
+        <div class="absolute top-4 right-4 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+         POPULER
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold text-white mb-2">Paris 7 Hari 6 Malam</h3>
+        <p class="text-slate-400 text-sm mb-4">Eiffel Tower + Museum + Seine River Cruise</p>
+        <div class="flex items-baseline gap-2 mb-4"><span class="text-3xl font-bold text-emerald-400">$1,299</span> <span class="text-lg text-slate-500 line-through">$1,799</span> <span class="text-sm text-orange-400 font-bold">-28%</span>
+        </div>
+        <div class="space-y-2 text-sm text-slate-300 mb-4">
+         <div class="flex items-center gap-2">
+          ✓ Penerbangan business
+         </div>
+         <div class="flex items-center gap-2">
+          ✓ 6 malam bintang 5
+         </div>
+         <div class="flex items-center gap-2">
+          ✓ Tour guide lokal
+         </div>
+        </div><button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-all hover:shadow-lg"> Lihat Detail → </button>
+       </div>
+      </div><!-- Package 3 -->
+      <div class="group glass-card rounded-2xl overflow-hidden hover:scale-105 transition-transform cursor-pointer" onclick="scrollToBooking()">
+       <div class="relative h-48 bg-gradient-to-br from-cyan-500 to-blue-600 overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors"></div>
+        <div class="relative z-10 text-6xl drop-shadow-lg">
+         🗾
+        </div>
+        <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+         TERBARU
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold text-white mb-2">Tokyo 6 Hari 5 Malam</h3>
+        <p class="text-slate-400 text-sm mb-4">Shibuya + Akihabara + Mt. Fuji</p>
+        <div class="flex items-baseline gap-2 mb-4"><span class="text-3xl font-bold text-emerald-400">$899</span> <span class="text-lg text-slate-500 line-through">$1,299</span> <span class="text-sm text-orange-400 font-bold">-31%</span>
+        </div>
+        <div class="space-y-2 text-sm text-slate-300 mb-4">
+         <div class="flex items-center gap-2">
+          ✓ Unlimited JR Pass
+         </div>
+         <div class="flex items-center gap-2">
+          ✓ 5 malam bintang 4
+         </div>
+         <div class="flex items-center gap-2">
+          ✓ Free wifi pocket
+         </div>
+        </div><button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition-all hover:shadow-lg"> Lihat Detail → </button>
+       </div>
+      </div>
+     </div>
+    </div><!-- Reviews Section -->
+    <div id="reviews-section" class="mt-24 scroll-mt-20">
+     <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">⭐ Ulasan Traveler</h2>
+     <div class="grid md:grid-cols-3 gap-6"><!-- Review 1 -->
+      <div class="glass-card rounded-2xl p-6">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+         SU
+        </div>
+        <div>
+         <h4 class="font-bold text-white">Siti Unya</h4>
+         <p class="text-xs text-slate-400">Liburan ke Bali • Jan 2024</p>
+        </div>
+       </div>
+       <div class="flex gap-1 mb-3"><span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span>
+       </div>
+       <p class="text-slate-300 text-sm leading-relaxed mb-3">"Liburan terbaik! Semua sudah diatur dengan baik, dari penerbangan sampai hotel. Harga super worth it dan mendapat banyak bonus yang nggak ada di travel lain. Highly recommended! 😍"</p>
+       <div class="flex items-center gap-2 text-xs text-emerald-400"><span>✓ Diverifikasi</span>
+       </div>
+      </div><!-- Review 2 -->
+      <div class="glass-card rounded-2xl p-6">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-rose-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+         BD
+        </div>
+        <div>
+         <h4 class="font-bold text-white">Budi Dharma</h4>
+         <p class="text-xs text-slate-400">Liburan ke Paris • Feb 2024</p>
+        </div>
+       </div>
+       <div class="flex gap-1 mb-3"><span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span>
+       </div>
+       <p class="text-slate-300 text-sm leading-relaxed mb-3">"Pertama kali liburan ke luar negeri, terus pilih TravelHub. Customer service-nya super responsive, paket sudah all-inclusive. Tidak ada ribet-ribet, tinggal booking dan pergi!"</p>
+       <div class="flex items-center gap-2 text-xs text-emerald-400"><span>✓ Diverifikasi</span>
+       </div>
+      </div><!-- Review 3 -->
+      <div class="glass-card rounded-2xl p-6">
+       <div class="flex items-center gap-4 mb-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+         RI
+        </div>
+        <div>
+         <h4 class="font-bold text-white">Rina Indriani</h4>
+         <p class="text-xs text-slate-400">Liburan ke Tokyo • Maret 2024</p>
+        </div>
+       </div>
+       <div class="flex gap-1 mb-3"><span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span> <span class="text-lg">⭐</span>
+       </div>
+       <p class="text-slate-300 text-sm leading-relaxed mb-3">"Promo-promo TravelHub selalu update! Saya berhasil hemat 40% untuk trip ke Tokyo. Staff-nya juga ramah dan bisa ngomong bahasa Indonesia. Puas banget!"</p>
+       <div class="flex items-center gap-2 text-xs text-emerald-400"><span>✓ Diverifikasi</span>
+       </div>
+      </div>
+     </div><!-- Review Stats -->
+     <div class="mt-12 grid md:grid-cols-4 gap-6">
+      <div class="glass-card rounded-lg p-6 text-center">
+       <div class="text-3xl font-bold text-emerald-400">
+        4.9
+       </div>
+       <div class="text-slate-400 text-sm mt-2">
+        Rating Rata-rata
+       </div>
+       <div class="flex justify-center gap-1 mt-2"><span>⭐⭐⭐⭐⭐</span>
+       </div>
+      </div>
+      <div class="glass-card rounded-lg p-6 text-center">
+       <div class="text-3xl font-bold text-blue-400">
+        500K+
+       </div>
+       <div class="text-slate-400 text-sm mt-2">
+        Traveler Puas
+       </div>
+      </div>
+      <div class="glass-card rounded-lg p-6 text-center">
+       <div class="text-3xl font-bold text-cyan-400">
+        98%
+       </div>
+       <div class="text-slate-400 text-sm mt-2">
+        Kepuasan Pelanggan
+       </div>
+      </div>
+      <div class="glass-card rounded-lg p-6 text-center">
+       <div class="text-3xl font-bold text-purple-400">
+        150+
+       </div>
+       <div class="text-slate-400 text-sm mt-2">
+        Destinasi Tersedia
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><!-- Notifications -->
+   <div id="toast-container" class="fixed bottom-6 right-6 space-y-3 z-40"></div><!-- Popup Modal - Promo -->
+   <div id="popup-overlay" class="fixed inset-0 popup-backdrop z-50 flex items-center justify-center p-4 hidden">
+    <div id="popup-modal" class="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl p-8 max-w-md w-full border border-blue-500/30 relative scale-pop"><button id="close-popup" class="absolute top-4 right-4 w-10 h-10 bg-slate-700 hover:bg-slate-600 rounded-full flex items-center justify-center text-slate-300 transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="text-center">
+      <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+       🎉
+      </div>
+      <h2 id="popup-title" class="text-2xl font-bold text-white mb-2">Penawaran Terbatas!</h2>
+      <p id="popup-promo" class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 mb-3">Diskon 40% Untuk Semua Destinasi</p>
+      <p class="text-slate-300 mb-6">Pesan sebelum 31 Januari dan hemat hingga 40% untuk liburan impianmu!</p>
+      <div class="space-y-3"><button id="popup-cta" class="w-full shimmer-button px-6 py-4 text-white font-bold rounded-full transition-all hover:scale-105"> Klaim Penawaran! ✈️ </button> <button id="popup-later" class="w-full px-6 py-3 text-slate-400 hover:text-white transition-colors text-sm"> Mungkin nanti </button>
+      </div>
+      <div class="mt-6 flex items-center justify-center gap-3 text-xs text-slate-400"><span>⏰ Berakhir dalam 2 hari</span> <span class="w-1 h-1 bg-slate-600 rounded-full"></span> <span>⚡ Hanya 5 kursi tersisa</span>
+      </div>
+     </div>
+    </div>
+   </div><!-- Booking Modal -->
+   <div id="booking-overlay" class="fixed inset-0 popup-backdrop z-50 flex items-center justify-center p-4 hidden overflow-y-auto">
+    <div id="booking-modal" class="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl max-w-2xl w-full border border-blue-500/30 relative scale-pop my-8"><!-- Header -->
+     <div class="bg-gradient-to-r from-blue-600 to-cyan-600 px-8 py-6 flex items-center justify-between rounded-t-3xl">
+      <div>
+       <h2 class="text-2xl font-bold text-white">Pesan Tiket Pesawat</h2>
+       <p class="text-blue-100 text-sm mt-1">Isi data diri dan jadwal penerbangan Anda</p>
+      </div><button id="close-booking" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div><!-- Content -->
+     <div class="p-8 space-y-6">
+      <form id="booking-form" class="space-y-6"><!-- Section 1: Passenger Info -->
+       <div>
+        <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-sm font-bold">1</span> Data Penumpang</h3>
+        <div class="space-y-4">
+         <div><label class="block text-sm font-medium text-slate-300 mb-2">Nama Lengkap *</label> <input type="text" name="fullname" placeholder="Contoh: Budi Santoso" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+         </div>
+         <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Email *</label> <input type="email" name="email" placeholder="email@example.com" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+          </div>
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">No. Telepon *</label> <input type="tel" name="phone" placeholder="081234567890" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+          </div>
+         </div>
+         <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">No. Identitas (KTP/Paspor) *</label> <input type="text" name="identity" placeholder="3304xxxxxxxx" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+          </div>
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Tanggal Lahir *</label> <input type="date" name="birthdate" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+          </div>
+         </div>
+        </div>
+       </div><!-- Section 2: Flight Details -->
+       <div>
+        <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-sm font-bold">2</span> Detail Penerbangan</h3>
+        <div class="space-y-4">
+         <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Dari *</label> <select name="from" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition"> <option value="">-- Pilih Kota --</option> <option value="CGK">Jakarta (CGK)</option> <option value="DPS">Bali (DPS)</option> <option value="BDO">Bandung (BDO)</option> </select>
+          </div>
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Tujuan *</label> <select name="to" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition"> <option value="">-- Pilih Kota --</option> <option value="DPS">Bali (DPS)</option> <option value="CDG">Paris (CDG)</option> <option value="NRT">Tokyo (NRT)</option> <option value="DXB">Dubai (DXB)</option> </select>
+          </div>
+         </div>
+         <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Tanggal Berangkat *</label> <input type="date" name="departure" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+          </div>
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Tanggal Pulang</label> <input type="date" name="return" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition">
+          </div>
+         </div>
+         <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Jumlah Penumpang *</label> <select name="passengers" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition"> <option value="1">1 Penumpang</option> <option value="2">2 Penumpang</option> <option value="3">3 Penumpang</option> <option value="4">4 Penumpang</option> <option value="5">5+ Penumpang</option> </select>
+          </div>
+          <div><label class="block text-sm font-medium text-slate-300 mb-2">Kelas Penerbangan *</label> <select name="class" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-400 focus:bg-white/15 transition"> <option value="economy">Economy</option> <option value="business">Business</option> <option value="first">First Class</option> </select>
+          </div>
+         </div>
+        </div>
+       </div><!-- Section 3: Special Requests -->
+       <div>
+        <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2"><span class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-sm font-bold">3</span> Permintaan Khusus (Opsional)</h3>
+        <div><label class="block text-sm font-medium text-slate-300 mb-2">Catatan Tambahan</label> <textarea name="notes" placeholder="Contoh: Perlu kursi aisle, makanan khusus, dll" class="w-full bg-white/10 border border-slate-600 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-400 focus:bg-white/15 transition" rows="3"></textarea>
+        </div>
+       </div><!-- Terms & Conditions -->
+       <div class="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4"><label class="flex items-start gap-3 cursor-pointer"> <input type="checkbox" name="terms" class="mt-1 w-5 h-5 accent-blue-400 cursor-pointer"> <span class="text-sm text-slate-300"> Saya setuju dengan <span class="text-blue-300 font-semibold">Syarat &amp; Ketentuan</span> dan <span class="text-blue-300 font-semibold">Kebijakan Privasi</span> TravelHub </span> </label>
+       </div><!-- Buttons -->
+       <div class="flex gap-4 pt-4"><button type="button" id="cancel-booking" class="flex-1 px-6 py-3 text-slate-300 hover:text-white transition-colors font-semibold"> ✕ Batal </button> <button type="submit" id="submit-booking" class="flex-1 shimmer-button px-6 py-3 text-white font-bold rounded-lg transition-all hover:scale-105 flex items-center justify-center gap-2"> <span id="submit-btn-text">✓ Lanjutkan ke Pembayaran</span> <span id="submit-loader" class="hidden text-xl">⏳</span> </button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div><!-- Booking Confirmation Modal -->
+   <div id="confirmation-overlay" class="fixed inset-0 popup-backdrop z-50 flex items-center justify-center p-4 hidden">
+    <div id="confirmation-modal" class="bg-gradient-to-br from-slate-900 to-green-900 rounded-3xl max-w-md w-full border border-green-500/30 relative scale-pop">
+     <div class="p-8 text-center"><!-- Success Icon -->
+      <div class="w-24 h-24 bg-gradient-to-br from-green-400 to-emerald-400 rounded-full flex items-center justify-center text-5xl mx-auto mb-6 animate-pulse">
+       ✓
+      </div>
+      <h2 class="text-3xl font-bold text-white mb-2">Pemesanan Berhasil!</h2>
+      <p class="text-slate-300 mb-6">Tiket Anda sedang diproses. Cek email untuk detail lebih lanjut.</p><!-- Booking Details -->
+      <div class="space-y-3 mb-8">
+       <div class="glass-card rounded-lg p-4">
+        <div class="text-xs text-slate-400 mb-1">
+         Booking Reference
+        </div>
+        <div id="booking-ref" class="font-mono font-bold text-blue-400 text-lg">
+         TRV-2024-001234
+        </div>
+       </div>
+       <div class="glass-card rounded-lg p-4">
+        <div class="text-xs text-slate-400 mb-1">
+         Total Harga
+        </div>
+        <div id="booking-price" class="font-bold text-2xl text-emerald-400">
+         $899
+        </div>
+       </div>
+       <div class="glass-card rounded-lg p-4">
+        <div class="text-xs text-slate-400 mb-1">
+         Status Pembayaran
+        </div>
+        <div class="font-bold text-amber-400">
+         Menunggu Konfirmasi
+        </div>
+       </div>
+      </div><!-- Buttons -->
+      <div class="space-y-3"><button id="continue-payment" class="w-full shimmer-button px-6 py-4 text-white font-bold rounded-full transition-all hover:scale-105"> 💳 Pilih Metode Pembayaran </button> <button id="back-home-confirm" class="w-full px-6 py-3 glass-card text-white hover:bg-white/20 font-semibold rounded-full transition"> 🏠 Kembali ke Beranda </button>
+      </div>
+      <div class="mt-6 text-xs text-slate-400">
+       <p>Konfirmasi email telah dikirim ke alamat Anda</p>
+       <p class="mt-2">Hubungi support@travelhub.com untuk bantuan</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Payment Gateway Modal -->
+   <div id="payment-overlay" class="fixed inset-0 popup-backdrop z-50 flex items-center justify-center p-4 hidden overflow-y-auto">
+    <div id="payment-modal" class="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl max-w-2xl w-full border border-blue-500/30 relative scale-pop my-8"><!-- Header -->
+     <div class="bg-gradient-to-r from-blue-600 to-cyan-600 px-8 py-6 flex items-center justify-between rounded-t-3xl">
+      <div>
+       <h2 class="text-2xl font-bold text-white">Pilih Metode Pembayaran</h2>
+       <p class="text-blue-100 text-sm mt-1">Pilih salah satu metode pembayaran yang tersedia</p>
+      </div><button id="close-payment" class="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div><!-- Content -->
+     <div class="p-8"><!-- Order Summary -->
+      <div class="mb-8">
+       <h3 class="text-lg font-semibold text-white mb-4">📋 Ringkasan Pesanan</h3>
+       <div class="bg-white/5 border border-white/10 rounded-lg p-6 space-y-3">
+        <div class="flex justify-between items-center"><span class="text-slate-300">Booking Reference:</span> <span id="pay-booking-ref" class="font-mono font-bold text-blue-400">TRV-2024-001234</span>
+        </div>
+        <div class="h-px bg-white/10"></div>
+        <div class="flex justify-between items-center"><span class="text-slate-300">Subtotal:</span> <span id="pay-subtotal" class="text-white">$300</span>
+        </div>
+        <div class="flex justify-between items-center"><span class="text-slate-300">Biaya Admin:</span> <span class="text-white">$10</span>
+        </div>
+        <div class="h-px bg-white/10"></div>
+        <div class="flex justify-between items-center text-lg"><span class="font-semibold text-white">Total Pembayaran:</span> <span id="pay-total" class="font-bold text-emerald-400">$310</span>
+        </div>
+       </div>
+      </div><!-- Payment Methods -->
+      <h3 class="text-lg font-semibold text-white mb-4">💳 Metode Pembayaran</h3>
+      <div class="grid md:grid-cols-2 gap-4 mb-8"><!-- Credit Card --> <button class="payment-method glass-card rounded-xl p-6 text-left hover:border-blue-400 transition-all cursor-pointer border-2 border-transparent" data-method="Kartu Kredit" data-gateway="stripe">
+        <div class="flex items-center gap-4 mb-3">
+         <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center text-2xl">
+          💳
+         </div>
+         <div>
+          <h4 class="font-bold text-white">Kartu Kredit</h4>
+          <p class="text-xs text-slate-400">Visa, Mastercard, Amex</p>
+         </div>
+        </div><p class="text-xs text-slate-400">Proses instan, aman &amp; terenkripsi</p></button> <!-- E-Wallet: GCash --> <button class="payment-method glass-card rounded-xl p-6 text-left hover:border-blue-400 transition-all cursor-pointer border-2 border-transparent" data-method="GCash" data-gateway="gcash">
+        <div class="flex items-center gap-4 mb-3">
+         <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center text-2xl">
+          📱
+         </div>
+         <div>
+          <h4 class="font-bold text-white">GCash</h4>
+          <p class="text-xs text-slate-400">E-wallet populer Filipina</p>
+         </div>
+        </div><p class="text-xs text-slate-400">Transfer instan, tanpa biaya</p></button> <!-- Bank Transfer --> <button class="payment-method glass-card rounded-xl p-6 text-left hover:border-blue-400 transition-all cursor-pointer border-2 border-transparent" data-method="Transfer Bank" data-gateway="bank">
+        <div class="flex items-center gap-4 mb-3">
+         <div class="w-12 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-lg flex items-center justify-center text-2xl">
+          🏦
+         </div>
+         <div>
+          <h4 class="font-bold text-white">Transfer Bank</h4>
+          <p class="text-xs text-slate-400">BCA, Mandiri, BNI</p>
+         </div>
+        </div><p class="text-xs text-slate-400">Verifikasi manual 1-2 jam</p></button> <!-- Installment --> <button class="payment-method glass-card rounded-xl p-6 text-left hover:border-blue-400 transition-all cursor-pointer border-2 border-transparent" data-method="Cicilan 0%" data-gateway="installment">
+        <div class="flex items-center gap-4 mb-3">
+         <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg flex items-center justify-center text-2xl">
+          📊
+         </div>
+         <div>
+          <h4 class="font-bold text-white">Cicilan 0%</h4>
+          <p class="text-xs text-slate-400">Hingga 12 bulan</p>
+         </div>
+        </div><p class="text-xs text-slate-400">Cicilan tanpa bunga</p></button> <!-- PayPal --> <button class="payment-method glass-card rounded-xl p-6 text-left hover:border-blue-400 transition-all cursor-pointer border-2 border-transparent" data-method="PayPal" data-gateway="paypal">
+        <div class="flex items-center gap-4 mb-3">
+         <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-lg flex items-center justify-center text-2xl">
+          🌐
+         </div>
+         <div>
+          <h4 class="font-bold text-white">PayPal</h4>
+          <p class="text-xs text-slate-400">Pembayaran global</p>
+         </div>
+        </div><p class="text-xs text-slate-400">Pembayaran internasional</p></button> <!-- Digital Wallet --> <button class="payment-method glass-card rounded-xl p-6 text-left hover:border-blue-400 transition-all cursor-pointer border-2 border-transparent" data-method="Apple Pay / Google Pay" data-gateway="apple-pay">
+        <div class="flex items-center gap-4 mb-3">
+         <div class="w-12 h-12 bg-gradient-to-br from-slate-400 to-slate-600 rounded-lg flex items-center justify-center text-2xl">
+          🍎
+         </div>
+         <div>
+          <h4 class="font-bold text-white">Apple Pay / Google Pay</h4>
+          <p class="text-xs text-slate-400">Pembayaran mobile</p>
+         </div>
+        </div><p class="text-xs text-slate-400">Cepat &amp; aman</p></button>
+      </div><!-- Security Info -->
+      <div class="bg-green-500/10 border border-green-500/30 rounded-lg p-4 mb-6">
+       <div class="flex items-start gap-3">
+        <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white flex-shrink-0 mt-0.5 text-sm">
+         ✓
+        </div>
+        <div>
+         <p class="text-sm font-semibold text-green-300">Pembayaran Aman &amp; Terenkripsi</p>
+         <p class="text-xs text-slate-300 mt-1">Kami menggunakan enkripsi SSL dan sistem keamanan terbaru untuk melindungi data Anda. Informasi kartu kredit tidak akan disimpan di server kami.</p>
+        </div>
+       </div>
+      </div><!-- Buttons -->
+      <div class="flex gap-4"><button id="back-booking" class="flex-1 px-6 py-3 text-slate-300 hover:text-white transition-colors font-semibold"> ← Kembali </button> <button id="process-payment" disabled class="flex-1 shimmer-button px-6 py-3 text-white font-bold rounded-lg transition-all hover:scale-105 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"> <span id="payment-btn-text">💳 Lanjutkan ke Gateway</span> <span id="payment-loader" class="hidden">⏳</span> </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Payment Processing Modal -->
+   <div id="processing-overlay" class="fixed inset-0 popup-backdrop z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-gradient-to-br from-slate-900 to-blue-900 rounded-3xl p-8 max-w-md w-full border border-blue-500/30">
+     <div class="text-center">
+      <div class="w-20 h-20 mx-auto mb-6" style="animation: spin 2s linear infinite">
+       <svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(59, 130, 246, 0.2)" stroke-width="4" /> <circle cx="50" cy="50" r="45" fill="none" stroke="url(#grad)" stroke-width="4" stroke-dasharray="140" stroke-dashoffset="0" /> <defs>
+         <lineargradient id="grad">
+          <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+         </lineargradient>
+        </defs>
+       </svg>
+      </div>
+      <h2 class="text-2xl font-bold text-white mb-3">Memproses Pembayaran...</h2>
+      <p class="text-slate-300 mb-6">Anda akan diarahkan ke gateway pembayaran dalam beberapa detik</p>
+      <div class="space-y-2">
+       <p class="text-sm text-slate-400">Mohon jangan tutup halaman ini</p>
+       <p class="text-sm text-slate-400">Proses keamanan sedang berlangsung...</p>
+      </div>
+     </div>
+     <style>
+          @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+        </style>
+    </div>
+   </div><!-- Payment Success Modal -->
+   <div id="success-overlay" class="fixed inset-0 popup-backdrop z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-gradient-to-br from-slate-900 to-green-900 rounded-3xl p-8 max-w-md w-full border border-green-500/30 scale-pop">
+     <div class="text-center">
+      <div class="w-24 h-24 bg-gradient-to-br from-green-400 to-emerald-400 rounded-full flex items-center justify-center text-5xl mx-auto mb-6 animate-bounce">
+       ✓
+      </div>
+      <h2 class="text-3xl font-bold text-white mb-2">Pembayaran Sukses!</h2>
+      <p class="text-slate-300 mb-6">Tiket Anda telah dikonfirmasi dan akan dikirim via email</p>
+      <div class="bg-green-500/10 border border-green-500/30 rounded-lg p-4 mb-6 text-left">
+       <div class="text-xs text-slate-400 mb-1">
+        Status Transaksi
+       </div>
+       <div class="font-bold text-green-400 text-lg">
+        BERHASIL
+       </div>
+      </div><button id="download-ticket" class="w-full shimmer-button px-6 py-4 text-white font-bold rounded-full transition-all hover:scale-105 mb-3"> 📥 Download E-Ticket </button> <button id="go-home" class="w-full px-6 py-3 glass-card text-white hover:bg-white/20 font-semibold rounded-full transition"> 🏠 Kembali ke Beranda </button>
+     </div>
+    </div>
+   </div>
+   <script>
+    const defaultConfig = {
+      hero_title: 'Jelajahi Dunia dengan <span class="gradient-text">Mudah</span>',
+      hero_subtitle: 'Temukan destinasi impian, pesan hotel dan penerbangan dalam satu aplikasi. Dapatkan harga terbaik dengan garansi kepuasan 100%.',
+      cta_button: 'Mulai Petualangan',
+      popup_title: 'Penawaran Terbatas!',
+      popup_promo: 'Diskon 40% Untuk Semua Destinasi',
+      primary_color: '#3b82f6',
+      secondary_color: '#0f3460',
+      text_color: '#ffffff',
+      accent_color: '#06b6d4',
+      surface_color: '#1e1e2e',
+      font_family: 'Poppins',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    function showToast(message, emoji, duration = 4000) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'notification rounded-xl p-4 flex items-center gap-3 slide-left min-w-[280px]';
+      toast.innerHTML = `
+        <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center text-lg flex-shrink-0">${emoji}</div>
+        <div class="flex-1">
+          <div class="text-white text-sm font-medium">${message}</div>
+          <div class="text-slate-400 text-xs">Baru saja</div>
+        </div>
+      `;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, duration);
+    }
+
+    function showPopup() {
+      const overlay = document.getElementById('popup-overlay');
+      overlay.classList.remove('hidden');
+    }
+
+    function hidePopup() {
+      const overlay = document.getElementById('popup-overlay');
+      overlay.classList.add('hidden');
+    }
+
+    // Event listeners
+    document.getElementById('close-popup').addEventListener('click', hidePopup);
+    document.getElementById('popup-later').addEventListener('click', hidePopup);
+    document.getElementById('popup-overlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) hidePopup();
+    });
+
+    document.getElementById('popup-cta').addEventListener('click', () => {
+      hidePopup();
+      showToast('Penawaran diklaim! Selamat datang di TravelHub', '🎊');
+    });
+
+    document.getElementById('cta-button').addEventListener('click', () => {
+      showToast('Mencari penerbangan terbaik untuk Anda...', '✈️');
+      setTimeout(() => showToast('Menemukan 50+ opsi penerbangan!', '🎯'), 2000);
+    });
+
+    document.getElementById('nav-cta').addEventListener('click', () => {
+      showToast('Buka portal booking...', '🔗');
+    });
+
+    // Destination cards event listeners
+    document.querySelectorAll('.destination-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        e.preventDefault();
+        const destination = card.dataset.destination;
+        const price = card.dataset.price;
+        const emoji = card.dataset.emoji;
+        
+        showToast(`✈️ Memfilter penerbangan ke ${destination}...`, emoji);
+        setTimeout(() => {
+          showToast(`Menemukan 80+ penerbangan ke ${destination} mulai dari ${price}!`, emoji);
+        }, 2000);
+      });
+    });
+
+    // Booking Modal Functions
+    function openBookingModal() {
+      document.getElementById('booking-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-overlay').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function showConfirmationModal(bookingData) {
+      // Generate booking reference
+      const bookingRef = 'TRV-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+      
+      // Calculate price based on class and passengers
+      const basePrices = { economy: 300, business: 800, first: 1500 };
+      const basePrice = basePrices[bookingData.class] || 300;
+      const totalPrice = basePrice * parseInt(bookingData.passengers);
+      
+      document.getElementById('booking-ref').textContent = bookingRef;
+      document.getElementById('booking-price').textContent = '$' + totalPrice;
+      
+      document.getElementById('booking-overlay').classList.add('hidden');
+      document.getElementById('confirmation-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeConfirmationModal() {
+      document.getElementById('confirmation-overlay').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Booking Modal Event Listeners
+    document.getElementById('cta-button').addEventListener('click', () => {
+      openBookingModal();
+      showToast('Form pemesanan telah dibuka', '📝');
+    });
+
+    document.getElementById('close-booking').addEventListener('click', closeBookingModal);
+    document.getElementById('cancel-booking').addEventListener('click', closeBookingModal);
+
+    document.getElementById('booking-overlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeBookingModal();
+    });
+
+    // Booking Form Submission
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validate required fields
+      const fullname = document.querySelector('input[name="fullname"]').value.trim();
+      const email = document.querySelector('input[name="email"]').value.trim();
+      const phone = document.querySelector('input[name="phone"]').value.trim();
+      const identity = document.querySelector('input[name="identity"]').value.trim();
+      const birthdate = document.querySelector('input[name="birthdate"]').value;
+      const from = document.querySelector('select[name="from"]').value;
+      const to = document.querySelector('select[name="to"]').value;
+      const departure = document.querySelector('input[name="departure"]').value;
+      const passengers = document.querySelector('select[name="passengers"]').value;
+      const flightClass = document.querySelector('select[name="class"]').value;
+      const terms = document.querySelector('input[name="terms"]').checked;
+
+      if (!fullname || !email || !phone || !identity || !birthdate || !from || !to || !departure || !passengers || !flightClass) {
+        showToast('❌ Mohon isi semua field yang bertanda *', '⚠️');
+        return;
+      }
+
+      if (!terms) {
+        showToast('❌ Setujui Syarat & Ketentuan terlebih dahulu', '⚠️');
+        return;
+      }
+
+      // Show loading state
+      const btnText = document.getElementById('submit-btn-text');
+      const loader = document.getElementById('submit-loader');
+      btnText.style.display = 'none';
+      loader.classList.remove('hidden');
+
+      // Simulate processing
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Hide loading state
+      btnText.style.display = 'inline-flex';
+      loader.classList.add('hidden');
+
+      // Collect booking data
+      const bookingData = {
+        fullname,
+        email,
+        phone,
+        identity,
+        birthdate,
+        from,
+        to,
+        departure,
+        return: document.querySelector('input[name="return"]').value,
+        passengers,
+        class: flightClass,
+        notes: document.querySelector('textarea[name="notes"]').value
+      };
+
+      // Show confirmation
+      showConfirmationModal(bookingData);
+      showToast('✅ Pemesanan Anda telah diproses!', '🎉');
+    });
+
+    // Confirmation Modal Buttons
+    document.getElementById('continue-payment').addEventListener('click', () => {
+      showToast('Membuka portal pembayaran...', '💳');
+      setTimeout(() => {
+        showToast('Anda akan diarahkan ke gateway pembayaran', '🔗');
+      }, 1500);
+    });
+
+    document.getElementById('back-home-confirm').addEventListener('click', () => {
+      closeConfirmationModal();
+      document.getElementById('booking-form').reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Terima kasih telah menggunakan TravelHub!', '👋');
+    });
+
+    // Payment Gateway Functions
+    function openPaymentModal(bookingRef, totalPrice) {
+      document.getElementById('pay-booking-ref').textContent = bookingRef;
+      document.getElementById('pay-subtotal').textContent = '$' + (totalPrice - 10);
+      document.getElementById('pay-total').textContent = '$' + totalPrice;
+      
+      document.getElementById('confirmation-overlay').classList.add('hidden');
+      document.getElementById('payment-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-overlay').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function showProcessingModal() {
+      document.getElementById('payment-overlay').classList.add('hidden');
+      document.getElementById('processing-overlay').classList.remove('hidden');
+    }
+
+    function showSuccessModal() {
+      document.getElementById('processing-overlay').classList.add('hidden');
+      document.getElementById('success-overlay').classList.remove('hidden');
+    }
+
+    function resetPaymentFlow() {
+      document.getElementById('success-overlay').classList.add('hidden');
+      document.getElementById('payment-overlay').classList.add('hidden');
+      document.getElementById('confirmation-overlay').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Payment Method Selection
+    let selectedPaymentMethod = null;
+    document.querySelectorAll('.payment-method').forEach(button => {
+      button.addEventListener('click', (e) => {
+        document.querySelectorAll('.payment-method').forEach(b => {
+          b.classList.remove('border-blue-400');
+          b.classList.add('border-transparent');
+        });
+        
+        button.classList.remove('border-transparent');
+        button.classList.add('border-blue-400');
+        
+        selectedPaymentMethod = {
+          method: button.dataset.method,
+          gateway: button.dataset.gateway
+        };
+        
+        document.getElementById('process-payment').disabled = false;
+        showToast(`✓ ${button.dataset.method} dipilih`, '✅');
+      });
+    });
+
+    // Process Payment
+    document.getElementById('process-payment').addEventListener('click', async () => {
+      if (!selectedPaymentMethod) {
+        showToast('Pilih metode pembayaran terlebih dahulu', '⚠️');
+        return;
+      }
+
+      const btnText = document.getElementById('payment-btn-text');
+      const loader = document.getElementById('payment-loader');
+      btnText.style.display = 'none';
+      loader.classList.remove('hidden');
+
+      // Simulate gateway processing
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      btnText.style.display = 'inline-flex';
+      loader.classList.add('hidden');
+
+      showProcessingModal();
+
+      // Simulate 2 second processing
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Show success 
+      showSuccessModal();
+      showToast(`✓ Pembayaran berhasil melalui ${selectedPaymentMethod.method}!`, '🎉');
+    });
+
+    document.getElementById('continue-payment').addEventListener('click', () => {
+      const bookingRef = document.getElementById('booking-ref').textContent;
+      const totalPrice = document.getElementById('booking-price').textContent.replace('$', '');
+      openPaymentModal(bookingRef, totalPrice);
+    });
+
+    document.getElementById('close-payment').addEventListener('click', closePaymentModal);
+    document.getElementById('back-booking').addEventListener('click', () => {
+      closePaymentModal();
+      document.getElementById('confirmation-overlay').classList.remove('hidden');
+    });
+
+    document.getElementById('payment-overlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closePaymentModal();
+    });
+
+    document.getElementById('download-ticket').addEventListener('click', () => {
+      showToast('📥 E-ticket sedang diunduh...', '⏳');
+      setTimeout(() => {
+        showToast('✓ E-ticket berhasil diunduh! Cek folder Download Anda', '✅');
+      }, 1500);
+    });
+
+    document.getElementById('go-home').addEventListener('click', () => {
+      resetPaymentFlow();
+      document.getElementById('booking-form').reset();
+      selectedPaymentMethod = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Terima kasih telah menggunakan TravelHub!', '👋');
+    });
+
+    document.getElementById('confirmation-overlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeConfirmationModal();
+        document.getElementById('booking-form').reset();
+      }
+    });
+
+    document.getElementById('nav-destinations').addEventListener('click', () => {
+      const section = document.getElementById('destinations-section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Scroll ke destinasi populer', '✈️');
+    });
+
+    document.getElementById('nav-packages').addEventListener('click', () => {
+      const section = document.getElementById('packages-section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Scroll ke paket wisata', '📦');
+    });
+
+    document.getElementById('nav-reviews').addEventListener('click', () => {
+      const section = document.getElementById('reviews-section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Scroll ke ulasan traveler', '⭐');
+    });
+
+    function scrollToBooking() {
+      openBookingModal();
+      showToast('Form pemesanan telah dibuka', '📝');
+    }
+
+    // Show periodic toasts
+    setTimeout(() => showToast('Rini baru saja pesan ke Bali!', '🏝️'), 6000);
+    setTimeout(() => showToast('Harga ke Tokyo turun 30%!', '📉'), 12000);
+    setTimeout(() => showToast('5 orang melihat Paris sekarang', '👥'), 18000);
+
+    // Element SDK Integration
+    async function onConfigChange(cfg) {
+      document.getElementById('hero-title').innerHTML = cfg.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = cfg.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('cta-button').innerHTML = `
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        ${cfg.cta_button || defaultConfig.cta_button}
+      `;
+      document.getElementById('popup-title').textContent = cfg.popup_title || defaultConfig.popup_title;
+      document.getElementById('popup-promo').textContent = cfg.popup_promo || defaultConfig.popup_promo;
+      
+      const fontFamily = cfg.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+      
+      const baseSize = cfg.font_size || defaultConfig.font_size;
+      document.getElementById('hero-title').style.fontSize = `${baseSize * 3.5}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${baseSize * 1.125}px`;
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (v) => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+          },
+          {
+            get: () => cfg.accent_color || defaultConfig.accent_color,
+            set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (v) => { cfg.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+        ['cta_button', cfg.cta_button || defaultConfig.cta_button],
+        ['popup_title', cfg.popup_title || defaultConfig.popup_title],
+        ['popup_promo', cfg.popup_promo || defaultConfig.popup_promo]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+  </div>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc017587775fe87',t:'MTc3MDc3MzUzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
